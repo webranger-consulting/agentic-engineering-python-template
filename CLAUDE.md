@@ -1,4 +1,4 @@
-<!-- standards:start source=280c93919493884158373477aaa9b98d44fe27ce sha256=684bd9afd3219aa1f055785efc4765c45878bf04dfb1eb4a463bc7d121057db1 -->
+<!-- standards:start source=d10f3e706087f105017427d6e86cfefae5beda2b sha256=684bd9afd3219aa1f055785efc4765c45878bf04dfb1eb4a463bc7d121057db1 -->
 # Standing instructions for the AI agent
 
 These rules apply to every change made in this repository. Follow them without being asked.
