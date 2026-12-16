@@ -1,23 +1,26 @@
 """Keep the shared agent rules in CLAUDE.md in sync with the standards repo.
 
 The shared rules sit between two marker lines in CLAUDE.md. The start marker
-records the standards commit they came from and a SHA-256 hash of the rules.
-`check` fails if the rules were edited locally, so every project uses the
-same rules. `sync` copies a newer version in from the standards repo.
+records the standards version (a git tag such as v1.0.0), the full commit that
+tag points to, and a SHA-256 hash of the rules. `check` fails if the rules were
+edited locally, so every project uses the same rules. `sync` copies a version
+in from the standards repo.
 
 Usage:
-    python tools/standards.py sync --source PATH --commit SHA
+    python tools/standards.py sync --source PATH --version v1.0.0
     python tools/standards.py check
 """
 
 import argparse
 import hashlib
 import re
+import subprocess
 import sys
 from pathlib import Path
 
 START_RE = re.compile(
-    r"^<!-- standards:start source=(?P<commit>\S+) sha256=(?P<hash>[0-9a-f]{64}) -->$",
+    r"^<!-- standards:start version=(?P<version>\S+) commit=(?P<commit>[0-9a-f]{40})"
+    r" sha256=(?P<hash>[0-9a-f]{64}) -->$",
     re.MULTILINE,
 )
 END_MARKER = "<!-- standards:end -->"
@@ -34,18 +37,30 @@ def body_hash(body: str) -> str:
     return hashlib.sha256(normalize(body).encode("utf-8")).hexdigest()
 
 
-def render_block(body: str, commit: str) -> str:
+def resolve_tag(standards_file: Path, version: str) -> str:
+    """Return the full commit ID that a version tag points to in the standards repo."""
+    result = subprocess.run(
+        ["git", "-C", str(standards_file.parent), "rev-parse", "--verify", f"{version}^{{commit}}"],
+        capture_output=True,
+        text=True,
+    )
+    if result.returncode != 0:
+        raise ValueError(f"Tag {version} not found in the standards repo: {result.stderr.strip()}")
+    return result.stdout.strip()
+
+
+def render_block(body: str, version: str, commit: str) -> str:
     body = normalize(body)
     return (
-        f"<!-- standards:start source={commit} sha256={body_hash(body)} -->\n"
+        f"<!-- standards:start version={version} commit={commit} sha256={body_hash(body)} -->\n"
         f"{body}"
         f"{END_MARKER}\n"
     )
 
 
-def sync(text: str, source_body: str, commit: str) -> str:
+def sync(text: str, source_body: str, version: str, commit: str) -> str:
     """Return CLAUDE.md text with the shared block replaced (or added at the top)."""
-    block = render_block(source_body, commit)
+    block = render_block(source_body, version, commit)
     start = START_RE.search(text)
     if start is None:
         return block + "\n" + text
@@ -82,7 +97,7 @@ def main(argv: list[str] | None = None) -> int:
 
     sync_cmd = sub.add_parser("sync", help="copy the shared rules in from the standards repo")
     sync_cmd.add_argument("--source", type=Path, required=True, help="path to standards/app-agents.md")
-    sync_cmd.add_argument("--commit", required=True, help="standards repo commit the source came from")
+    sync_cmd.add_argument("--version", required=True, help="standards version tag, such as v1.0.0")
 
     sub.add_parser("check", help="fail if the shared rules were edited locally")
 
@@ -90,9 +105,10 @@ def main(argv: list[str] | None = None) -> int:
     text = args.file.read_text(encoding="utf-8")
 
     if args.command == "sync":
+        commit = resolve_tag(args.source, args.version)
         source_body = args.source.read_text(encoding="utf-8")
-        args.file.write_text(sync(text, source_body, args.commit), encoding="utf-8")
-        print(f"Synced shared rules from {args.commit} into {args.file}")
+        args.file.write_text(sync(text, source_body, args.version, commit), encoding="utf-8")
+        print(f"Synced shared rules {args.version} ({commit[:7]}) into {args.file}")
         return 0
 
     problems = check(text)

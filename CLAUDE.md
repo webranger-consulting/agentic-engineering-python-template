@@ -1,4 +1,4 @@
-<!-- standards:start source=d10f3e706087f105017427d6e86cfefae5beda2b sha256=684bd9afd3219aa1f055785efc4765c45878bf04dfb1eb4a463bc7d121057db1 -->
+<!-- standards:start version=v1.0.0 commit=d10f3e706087f105017427d6e86cfefae5beda2b sha256=684bd9afd3219aa1f055785efc4765c45878bf04dfb1eb4a463bc7d121057db1 -->
 # Standing instructions for the AI agent
 
 These rules apply to every change made in this repository. Follow them without being asked.
@@ -38,7 +38,7 @@ These rules apply to every change made in this repository. Follow them without b
 
 # Project-specific instructions for the AI agent
 
-Shared rules for every project are at the top of this file, between the `standards` markers. Do not edit them here. They are updated by running `python tools/standards.py sync`.
+Shared rules for every project are at the top of this file, between the `standards` markers. Do not edit them here. They are updated by running `python tools/standards.py sync --source PATH --version VERSION`.
 
 Add rules that apply only to this project below this line.
 
