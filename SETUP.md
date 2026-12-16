@@ -21,11 +21,11 @@ If it is missing, ask the user, then install it:
 
 ## Step 2: Sign in to GitHub
 
-Run `gh auth login -p ssh -w`.
+Run `gh auth login -p https -w`.
 
-This opens a browser. The user signs in and approves. The command also creates an SSH key on this computer and uploads it to GitHub. Ask the user before running it, and wait until they say the browser step is done.
+This opens a browser. The user signs in and approves. Ask the user before running it, and wait until they say the browser step is done.
 
-The first time SSH connects to GitHub, it asks the user to confirm GitHub's fingerprint. Ask the user to type `yes` only if the fingerprint matches the one GitHub publishes at https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/githubs-ssh-key-fingerprints. Never accept it without checking.
+If the command asks "Authenticate Git with your GitHub credentials?", answer yes. That lets git push and pull to GitHub without asking for a password each time.
 
 Check the result with `gh auth status`. It should show a logged-in account.
 

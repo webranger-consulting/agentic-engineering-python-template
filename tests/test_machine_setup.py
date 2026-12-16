@@ -30,30 +30,18 @@ def test_github_cli_is_signed_in():
     assert result.returncode == 0, f"Not signed in to GitHub. See SETUP.md, step 2.\n{result.stdout}{result.stderr}"
 
 
-def test_github_uses_ssh_for_this_computer():
-    result = run("gh", "config", "get", "git_protocol")
-    assert result.stdout.strip() == "ssh", "GitHub should use SSH on this computer. See SETUP.md, step 2."
-
-
-def test_ssh_key_is_accepted_by_github():
-    result = subprocess.run(
-        ["ssh", "-T", "-o", "BatchMode=yes", "git@github.com"],
-        capture_output=True,
-        text=True,
-        timeout=60,
-    )
-    output = result.stdout + result.stderr
-    assert "successfully authenticated" in output, (
-        "GitHub did not accept this computer's SSH key. See SETUP.md, step 2.\n" + output
+def test_git_can_reach_the_project_on_github():
+    result = run("git", "ls-remote", "--exit-code", "origin")
+    assert result.returncode == 0, (
+        "Git cannot reach this project on GitHub. Check that this folder is linked to a "
+        "GitHub repository and that step 2 in SETUP.md is complete.\n" + result.stderr
     )
 
 
-def test_project_is_linked_to_github_over_ssh():
+def test_project_is_linked_to_github():
     result = run("git", "remote", "get-url", "origin")
     assert result.returncode == 0, "This folder is not linked to a GitHub repository. See SETUP.md, step 3."
-    assert result.stdout.strip().startswith("git@github.com:"), (
-        "The project should be linked over SSH (git@github.com:...). See SETUP.md, step 3."
-    )
+    assert "github.com" in result.stdout, "The project's origin is not on GitHub. See SETUP.md, step 3."
 
 
 def test_python_is_3_12_or_newer():
