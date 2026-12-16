@@ -48,6 +48,10 @@ Shared rules for every project are at the top of this file, between the `standar
 
 Add rules that apply only to this project below this line.
 
+## Computer setup (complete once, then delete SETUP.md)
+
+If `SETUP.md` exists in this folder, the computer is not set up yet. Follow `SETUP.md` before any other work, and ask the user before each step in it.
+
 ## First-time setup (complete once, then delete this section)
 
 Do this before any other work in a new copy of this repository.
