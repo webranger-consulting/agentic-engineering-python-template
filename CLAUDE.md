@@ -38,7 +38,7 @@ These rules apply to every change made in this repository. Follow them without b
 
 # Project-specific instructions for the AI agent
 
-Shared rules for every project are at the top of this file, between the `standards` markers. Do not edit them here. They are updated by running `python tools/standards.py sync --source PATH --version VERSION`.
+Shared rules for every project are at the top of this file, between the `standards` markers. Do not edit them here. They are updated by running `python tools/standards.py sync`, which takes the newest version from GitHub. The test suite fails if this project is not on the newest version.
 
 Add rules that apply only to this project below this line.
 
