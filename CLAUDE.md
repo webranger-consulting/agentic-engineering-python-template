@@ -1,4 +1,4 @@
-<!-- standards:start version=v1.0.0 commit=d10f3e706087f105017427d6e86cfefae5beda2b sha256=684bd9afd3219aa1f055785efc4765c45878bf04dfb1eb4a463bc7d121057db1 -->
+<!-- standards:start version=v1.1.0 commit=17b467492ca60ceab626922fadba859c8984e155 sha256=dc8165d18b24f89b2ae73c12325eafcb28bdaf1cc80bb5d99510408b811114ba -->
 # Standing instructions for the AI agent
 
 These rules apply to every change made in this repository. Follow them without being asked.
@@ -34,6 +34,12 @@ These rules apply to every change made in this repository. Follow them without b
 - Commit with a clear concise message describing what the change does for the user.
 - If something is unclear, ask before building it.
 - Keep the README.md up to date. Include a high-level overview of current features, system dependencies, and environment setup.
+
+## Keeping shared rules up to date
+
+16. **Update the shared rules when a new version is available.** If the automated check that this project uses the newest shared standards fails, run `python tools/standards.py sync`, then run the tests and confirm every test passes.
+17. **Report the update.** Commit the result with a message such as "Update shared AI rules to vX.Y.Z", and tell the user the new version and what changed in the rules. Do this on your own working branch, and let the user review it.
+18. **Do not edit the shared rules by hand.** If you think a shared rule is wrong, tell the user, so the change can be made in the shared standards repository.
 <!-- standards:end -->
 
 # Project-specific instructions for the AI agent
@@ -41,12 +47,6 @@ These rules apply to every change made in this repository. Follow them without b
 Shared rules for every project are at the top of this file, between the `standards` markers. Do not edit them here. They are updated by running `python tools/standards.py sync`, which takes the newest version from GitHub. The test suite fails if this project is not on the newest version.
 
 Add rules that apply only to this project below this line.
-
-## Keeping the shared rules up to date (permanent, do not delete)
-
-- If the test `test_this_repository_uses_the_newest_shared_standards` fails, the shared rules have a newer version. Run `python tools/standards.py sync`, then run `pytest` and confirm every test passes.
-- Commit the result with a message such as "Update shared AI rules to vX.Y.Z", and tell the user the new version and what changed in the rules. Do this on your own working branch, not directly on the main branch, and let the user review it.
-- Do not edit the shared rules by hand. If you think a shared rule is wrong, tell the user, so the change can be made in the shared standards repo.
 
 ## First-time setup (complete once, then delete this section)
 
