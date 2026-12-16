@@ -42,6 +42,12 @@ Shared rules for every project are at the top of this file, between the `standar
 
 Add rules that apply only to this project below this line.
 
+## Keeping the shared rules up to date (permanent, do not delete)
+
+- If the test `test_this_repository_uses_the_newest_shared_standards` fails, the shared rules have a newer version. Run `python tools/standards.py sync`, then run `pytest` and confirm every test passes.
+- Commit the result with a message such as "Update shared AI rules to vX.Y.Z", and tell the user the new version and what changed in the rules. Do this on your own working branch, not directly on the main branch, and let the user review it.
+- Do not edit the shared rules by hand. If you think a shared rule is wrong, tell the user, so the change can be made in the shared standards repo.
+
 ## First-time setup (complete once, then delete this section)
 
 Do this before any other work in a new copy of this repository.
