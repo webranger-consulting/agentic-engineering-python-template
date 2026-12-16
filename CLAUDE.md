@@ -1,4 +1,4 @@
-<!-- standards:start version=v1.1.0 commit=17b467492ca60ceab626922fadba859c8984e155 sha256=dc8165d18b24f89b2ae73c12325eafcb28bdaf1cc80bb5d99510408b811114ba -->
+<!-- standards:start version=v1.2.0 commit=dd744ab87e83d4d8f1400d4ef66a951e45bc951d sha256=4826dbf60506f7ac5006b70247a97a59145dfff66834b2cf8e65f49ef7f34db0 -->
 # Standing instructions for the AI agent
 
 These rules apply to every change made in this repository. Follow them without being asked.
@@ -40,6 +40,10 @@ These rules apply to every change made in this repository. Follow them without b
 16. **Update the shared rules when a new version is available.** If the automated check that this project uses the newest shared standards fails, run `python tools/standards.py sync`, then run the tests and confirm every test passes.
 17. **Report the update.** Commit the result with a message such as "Update shared AI rules to vX.Y.Z", and tell the user the new version and what changed in the rules. Do this on your own working branch, and let the user review it.
 18. **Do not edit the shared rules by hand.** If you think a shared rule is wrong, tell the user, so the change can be made in the shared standards repository.
+
+## Computer setup
+
+19. **Check the computer setup first.** If a file named `SETUP.md` exists in the project folder, this computer is not set up yet. Follow `SETUP.md` before any other work, and ask the user before each step in it.
 <!-- standards:end -->
 
 # Project-specific instructions for the AI agent
@@ -47,10 +51,6 @@ These rules apply to every change made in this repository. Follow them without b
 Shared rules for every project are at the top of this file, between the `standards` markers. Do not edit them here. They are updated by running `python tools/standards.py sync`, which takes the newest version from GitHub. The test suite fails if this project is not on the newest version.
 
 Add rules that apply only to this project below this line.
-
-## Computer setup (complete once, then delete SETUP.md)
-
-If `SETUP.md` exists in this folder, the computer is not set up yet. Follow `SETUP.md` before any other work, and ask the user before each step in it.
 
 ## First-time setup (complete once, then delete this section)
 
